@@ -23,6 +23,9 @@
 - [MCP and A2A](https://agenticintegrationhub.com/mcp-api): current specifications and gateway landscape
 - [Enterprise agents](https://agenticintegrationhub.com/agents): agent platforms and protocol support
 - [Orchestration](https://agenticintegrationhub.com/orchestration): long-running tasks, approvals and integration patterns
+- [Pattern library](https://agenticintegrationhub.com/patterns): 14 agentic integration and multi-agent orchestration patterns with controls, failure modes and examples; machine-readable at https://agenticintegrationhub.com/patterns.json
+- [Orchestration pattern picker](https://agenticintegrationhub.com/orchestration-pattern-picker): nine-question tool recommending an orchestration pattern and controls
+- [Readiness assessment](https://agenticintegrationhub.com/agent-readiness-assessment): 21-question self-assessment of agentic integration readiness across seven areas
 - [Agent Policy Simulator](https://agenticintegrationhub.com/agent-policy-simulator): interactive, browser-only simulator of AI agent governance policies (allow, deny, approval, trace, audit)
 - [Developer tools](https://agenticintegrationhub.com/tools): MCP tool linter, A2A Agent Card builder, payload utilities
 - [What's new](https://agenticintegrationhub.com/whats-new): dated changelog
@@ -30,7 +33,7 @@
 ## About
 
 - [About the hub](https://agenticintegrationhub.com/about): mission, coverage, audience and editorial principles
-- [Author](https://agenticintegrationhub.com/author): Rameshkumar Varanganti
+- [Author](https://agenticintegrationhub.com/author): Rameshkumar (Ramesh) Varanganti, IEEE Senior Member; LinkedIn https://www.linkedin.com/in/rvaranganti, ORCID https://orcid.org/0009-0008-1152-8026
 - [Research](https://agenticintegrationhub.com/research): research areas, open problems and standards tracker
 - [Apps and plugins](https://agenticintegrationhub.com/apps): assistant plugins with support, privacy and terms pages
 - [Disclaimer](https://agenticintegrationhub.com/disclaimer): independence statement

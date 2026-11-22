@@ -20,6 +20,8 @@ Upload all contents from `public/` into the repository `public/` directory. Comm
 - Other `public/*.html` files are topic pages.
 - `public/articles/` contains four substantive starter guides.
 - `public/disclaimer.html` contains the vendor independence statement.
+- `public/patterns.html` is the pattern library; `public/patterns.json` is the same catalog as JSON.
+- `public/orchestration-pattern-picker.html` and `public/agent-readiness-assessment.html` are browser-only tools (`assets/pattern-picker.js`, `assets/patterns-meta.js`, `assets/readiness.js`).
 
 ## Security
 
