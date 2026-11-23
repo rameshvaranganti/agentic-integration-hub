@@ -316,3 +316,14 @@ pre.policy .c{color:#7f93a8}
 .orch-guide .guidegrid em{font-style:normal;color:var(--accent)}
 @media(max-width:700px){.orch-layers li{grid-template-columns:1fr;gap:4px}}
 @media(min-width:981px){.pl-home .guidegrid{grid-template-columns:repeat(4,1fr)}}
+/* 2026-11 Agent Action Gate page */
+.aag-code{background:#050d18;border:1px solid #1f3246;border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0;font-size:13.5px;line-height:1.55}
+.aag-code code{background:none;padding:0;color:#d8e4ef;white-space:pre;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.aag-steps{list-style:none;counter-reset:as;padding:0;margin:18px 0}
+.aag-steps>li{counter-increment:as;position:relative;padding:4px 0 18px 52px;border-left:2px solid #1f3246;margin-left:16px}
+.aag-steps>li:last-child{border-left-color:transparent}
+.aag-steps>li::before{content:counter(as);position:absolute;left:-17px;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#04251c;font-weight:700}
+.aag-steps h3{margin:4px 0 8px;font-size:18px}
+.aag-steps p,.aag-steps li li{color:#cad7e6}
+.aag-steps ul{padding-left:18px}
+.orch-guide p code,.orch-guide li code{overflow-wrap:anywhere}
