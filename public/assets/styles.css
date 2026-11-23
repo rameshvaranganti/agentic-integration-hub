@@ -298,3 +298,21 @@ pre.policy .c{color:#7f93a8}
 @media(max-width:900px){.pk-wrap{grid-template-columns:1fr}.pk-result{position:static}}
 @media(max-width:640px){.ra-q{flex-direction:column;align-items:flex-start}.ra-score{flex-direction:column;align-items:flex-start}}
 @media print{.header,.footer,.pagehero,.ra-form,.section.alt,.actions{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* 2026-11 agentic AI orchestration guide */
+.orch-guide{max-width:900px}
+.orch-guide h2{margin-top:44px;scroll-margin-top:90px}
+.orch-guide h3{margin-top:26px}
+.orch-guide>p,.orch-guide li{color:#cad7e6}
+.lead-def{max-width:880px}
+.lead-def strong{color:var(--text);font-weight:600}
+.orch-layers{list-style:none;counter-reset:ly;padding:0;margin:18px 0;display:grid;gap:8px}
+.orch-layers li{counter-increment:ly;display:grid;grid-template-columns:230px 1fr;gap:14px;align-items:start;background:#0d1c2e;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:13px 16px}
+.orch-layers li b::before{content:counter(ly) ". ";color:var(--accent)}
+.orch-layers li span{font-size:14.5px}
+.orch-layers li:nth-child(4){border-left-color:#f2c46b;background:#131f2b}
+.orch-steps{counter-reset:st;list-style:none;padding:0;margin:16px 0}
+.orch-steps li{counter-increment:st;position:relative;padding:10px 0 10px 46px;border-bottom:1px solid #1f3246}
+.orch-steps li::before{content:counter(st);position:absolute;left:0;top:9px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#04251c;font-weight:700;font-size:13px}
+.orch-guide .guidegrid em{font-style:normal;color:var(--accent)}
+@media(max-width:700px){.orch-layers li{grid-template-columns:1fr;gap:4px}}
+@media(min-width:981px){.pl-home .guidegrid{grid-template-columns:repeat(4,1fr)}}

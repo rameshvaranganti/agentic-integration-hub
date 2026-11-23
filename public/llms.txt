@@ -22,7 +22,7 @@
 
 - [MCP and A2A](https://agenticintegrationhub.com/mcp-api): current specifications and gateway landscape
 - [Enterprise agents](https://agenticintegrationhub.com/agents): agent platforms and protocol support
-- [Orchestration](https://agenticintegrationhub.com/orchestration): long-running tasks, approvals and integration patterns
+- [Agentic AI orchestration](https://agenticintegrationhub.com/orchestration): definition, comparison with process and AI agent orchestration, reference architecture, six orchestration patterns, controls, worked invoice example and FAQ. Agentic AI orchestration is the coordination of AI agents, deterministic workflows, enterprise systems and people so that a multi-step business goal is completed reliably, within policy and with a full audit trail.
 - [Pattern library](https://agenticintegrationhub.com/patterns): 14 agentic integration and multi-agent orchestration patterns with controls, failure modes and examples; machine-readable at https://agenticintegrationhub.com/patterns.json
 - [Orchestration pattern picker](https://agenticintegrationhub.com/orchestration-pattern-picker): nine-question tool recommending an orchestration pattern and controls
 - [Readiness assessment](https://agenticintegrationhub.com/agent-readiness-assessment): 21-question self-assessment of agentic integration readiness across seven areas
