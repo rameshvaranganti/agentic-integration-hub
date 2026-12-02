@@ -27,6 +27,7 @@
 - [Pattern library](https://agenticintegrationhub.com/patterns): 14 agentic integration and multi-agent orchestration patterns with controls, failure modes and examples; machine-readable at https://agenticintegrationhub.com/patterns.json
 - [Orchestration pattern picker](https://agenticintegrationhub.com/orchestration-pattern-picker): nine-question tool recommending an orchestration pattern and controls
 - [Readiness assessment](https://agenticintegrationhub.com/agent-readiness-assessment): 21-question self-assessment of agentic integration readiness across seven areas
+- [MCP authorization checker](https://agenticintegrationhub.com/mcp-auth-checker): free, browser-only check of the OAuth setup in front of an MCP server: protected resource metadata (RFC 9728), authorization server metadata, PKCE S256, client registration, redirect URIs, issuer and token handling, plus server-side tests
 - [Agent Policy Simulator](https://agenticintegrationhub.com/agent-policy-simulator): interactive, browser-only simulator of AI agent governance policies (allow, deny, approval, trace, audit)
 - [Developer tools](https://agenticintegrationhub.com/tools): MCP tool linter, A2A Agent Card builder, payload utilities
 - [What's new](https://agenticintegrationhub.com/whats-new): dated changelog

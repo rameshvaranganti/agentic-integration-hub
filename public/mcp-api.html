@@ -2,7 +2,7 @@
 <section class="section"><div class="container"><div class="cols"><div><h2>Current specifications</h2><p class="sectionintro">Check these versions before you read any MCP or A2A tutorial. Material written before mid-2026 often describes sessions, server-initiated sampling and the older A2A message names.</p>
 <table class="datatable"><thead><tr><th>Specification</th><th>Current version</th><th>Notable</th></tr></thead><tbody>
 <tr><td>Model Context Protocol</td><td>2026-07-28</td><td>Stateless core; no <code>initialize</code> or <code>Mcp-Session-Id</code>; Multi Round-Trip Requests; <code>Mcp-Method</code> / <code>Mcp-Name</code> headers; Roots, Sampling and Logging deprecated</td></tr>
-<tr><td>Agent2Agent (A2A)</td><td>v1.0 (v1.0.1 patch)</td><td>JSON-RPC, gRPC and HTTP+JSON bindings; signed Agent Cards; <code>tenant</code> field; renamed operations (<code>SendMessage</code>, <code>GetTask</code>)</td></tr>
+<tr><td>Agent2Agent (A2A)</td><td>v1.0 (v1.0.1 patch); v1.1 at release-candidate stage</td><td>JSON-RPC, gRPC and HTTP+JSON bindings; signed Agent Cards; <code>tenant</code> field; renamed operations (<code>SendMessage</code>, <code>GetTask</code>)</td></tr>
 <tr><td>MCP authorization</td><td>OAuth 2.1 profile</td><td>Protected Resource Metadata, resource indicators, <code>iss</code> validation; Client ID Metadata Documents preferred over Dynamic Client Registration</td></tr>
 </tbody></table></div>
 <aside class="stack"><div class="card"><div class="meta">Governance</div><h3>Agentic AI Foundation</h3><p>Linux Foundation home of MCP, A2A, goose, AGENTS.md and agentgateway. Announced the MCPA certification in July 2026; the exam opened in September 2026.</p><a class="link" href="/articles/agent-protocol-stack-2026">Protocol stack →</a></div></aside></div>
@@ -16,7 +16,7 @@
 </div>
 <h2 style="margin-top:48px">MCP gateway landscape</h2><p class="sectionintro">Commonly evaluated gateways for governing MCP (and often A2A) traffic. Listed for orientation, not ranked or endorsed; confirm features with each vendor.</p>
 <table class="datatable"><thead><tr><th>Gateway</th><th>Typical fit</th><th>Protocols</th></tr></thead><tbody>
-<tr><td>SAP Integration Suite MCP Gateway</td><td>SAP-centric landscapes; endorsed SAP pathway</td><td>MCP (federation on roadmap)</td></tr>
+<tr><td>SAP Integration Suite MCP Gateway</td><td>SAP-centric landscapes; endorsed SAP pathway</td><td>MCP (federation on roadmap); A2A through SAP Agent Gateway (inbound GA Oct 2026); unified SAP Enterprise AI Gateway for MCP, API, A2A and LLM traffic planned for Q1 2027</td></tr>
 <tr><td>Amazon Bedrock AgentCore Gateway</td><td>AWS-hosted agents</td><td>MCP; A2A targets</td></tr>
 <tr><td>Azure API Management</td><td>Microsoft / Entra ID estates</td><td>MCP tools</td></tr>
 <tr><td>Kong AI Gateway</td><td>Existing Kong platforms</td><td>LLM, MCP, A2A</td></tr>
