@@ -109,7 +109,7 @@
       add.map(function (p) { return '<li><a class="link" href="/patterns#' + p + '">' + esc(META.names[p]) + '</a></li>'; }).join('') + '</ul>' +
       (why.length ? '<h3>Why</h3><ul>' + why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '') +
       '<h3>Controls to start with</h3><ul>' + controls.slice(0, 8).map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
-      '<div class="actions"><button type="button" class="btn" id="pkCopy">Copy summary</button><button type="button" class="btn secondary" id="pkLink">Copy share link</button></div>' +
+      '<div class="actions"><button type="button" class="btn" id="pkAdr">Download decision record (Markdown)</button><button type="button" class="btn secondary" id="pkCopy">Copy summary</button><button type="button" class="btn secondary" id="pkLink">Copy share link</button></div>' +
       '<p class="small" id="pkMsg"></p>' +
       (n < QS.length ? '<p class="small">' + (QS.length - n) + ' question(s) unanswered; the result may change.</p>' : '');
     out.innerHTML = html;
@@ -121,8 +121,36 @@
       '\n\nControls to start with:\n' + controls.slice(0, 8).map(function (c) { return '- ' + c; }).join('\n') +
       '\n\nDetails: https://agenticintegrationhub.com/patterns\nMy answers: ' + location.href;
     document.getElementById('pkCopy').onclick = function () { copy(summary, 'Summary copied.'); };
+    var others = ranked.filter(function (p) { return p !== top; }).map(function (p) { return '- ' + META.names[p] + ' (fit score ' + score[p] + ')'; });
+    var adr = '# ADR: Orchestration pattern for [process name]\n\n' +
+      '- **Status:** Proposed\n- **Date:** ' + today() + '\n- **Deciders:** [names]\n\n' +
+      '## Context\n\nAnswers that describe the process:\n\n' +
+      QS.filter(function (q) { return q.id in ans; }).map(function (q) { return '- ' + q.q + ' **' + q.o[ans[q.id]].t + '**'; }).join('\n') +
+      (n < QS.length ? '\n- ' + (QS.length - n) + ' question(s) not answered.' : '') +
+      '\n\n## Decision\n\nUse **' + META.names[top] + '** as the orchestration pattern.' + (META.summary[top] ? ' ' + META.summary[top] : '') +
+      (combo ? '\n\nConsider combining it with **' + META.names[second] + '**, which scored almost as high.' : '') +
+      '\n\nCombine it with these integration patterns:\n\n' + add.map(function (p) { return '- ' + META.names[p] + ': https://agenticintegrationhub.com/patterns#' + p; }).join('\n') +
+      (why.length ? '\n\n## Rationale\n\n' + why.map(function (w) { return '- ' + w; }).join('\n') : '') +
+      '\n\n## Alternatives considered\n\n' + others.join('\n') +
+      '\n\n## Consequences and required controls\n\n' + controls.slice(0, 8).map(function (c) { return '- [ ] ' + c; }).join('\n') +
+      '\n\n## References\n\n- Pattern library: https://agenticintegrationhub.com/patterns\n- Reopen these answers: ' + location.href +
+      '\n\n---\n_Generated with the Orchestration Pattern Picker at agenticintegrationhub.com. Review and adapt before approval._\n';
+    document.getElementById('pkAdr').onclick = function () {
+      document.getElementById('pkMsg').textContent = download('adr-orchestration-pattern.md', adr) ? 'Decision record downloaded. Fill in the process name and deciders.' : 'Download is not available in this browser.';
+    };
     document.getElementById('pkLink').onclick = function () { copy(location.href, 'Link copied. It reopens the picker with your answers.'); };
   }
+
+
+  function download(name, text, type) {
+    try {
+      var blob = new Blob([text], { type: (type || 'text/markdown') + ';charset=utf-8' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      return true;
+    } catch (e) { return false; }
+  }
+  function today() { return new Date().toISOString().slice(0, 10); }
 
   function copy(text, msg) {
     var m = document.getElementById('pkMsg');

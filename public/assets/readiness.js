@@ -50,6 +50,17 @@
     }).join('') + '</fieldset>';
   }).join('');
 
+
+  function download(name, text, type) {
+    try {
+      var blob = new Blob([text], { type: (type || 'text/markdown') + ';charset=utf-8' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      return true;
+    } catch (e) { return false; }
+  }
+  function today() { return new Date().toISOString().slice(0, 10); }
+
   function level(p) {
     if (p < 35) return ['Exploring', 'Prototype in a sandbox with sample data while you fix the foundations below.'];
     if (p < 60) return ['Pilot-ready', 'Run one read-only use case in production with a named owner, a gateway and full tracing.'];
@@ -92,7 +103,7 @@
       (gaps.length ? '<h3>Your next steps</h3><ol class="ra-next">' + gaps.map(function (g) {
         return '<li><strong>' + esc(g.d.name) + '.</strong> ' + esc(g.d.next) + ' <a class="link" href="' + g.d.link[0] + '">' + esc(g.d.link[1]) + ' →</a></li>';
       }).join('') + '</ol>' : '<p>No major gaps. Focus on scaling patterns and multi-agent governance.</p>') +
-      '<div class="actions"><button type="button" class="btn" id="raCopy">Copy results</button><button type="button" class="btn secondary" id="raPrint">Print or save as PDF</button></div><p class="small" id="raMsg">Share link: this page’s address now holds your answers.</p></div>';
+      '<div class="actions"><button type="button" class="btn" id="raMd">Download scorecard (Markdown)</button><button type="button" class="btn secondary" id="raCopy">Copy results</button><button type="button" class="btn secondary" id="raPrint">Print or save as PDF</button></div><p class="small" id="raMsg">Share link: this page’s address now holds your answers.</p></div>';
     var txt = 'Agentic integration readiness (agenticintegrationhub.com)\nOverall: ' + pct + '% – ' + lv[0] + '\n\n' +
       res.map(function (r) { return '- ' + r.d.name + ': ' + r.s + '/6'; }).join('\n') +
       (gaps.length ? '\n\nNext steps:\n' + gaps.map(function (g, i) { return (i + 1) + '. ' + g.d.name + ': ' + g.d.next; }).join('\n') : '') +
@@ -100,6 +111,24 @@
     document.getElementById('raCopy').onclick = function () {
       var m = document.getElementById('raMsg');
       if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { m.textContent = 'Results copied.'; }, function () { m.textContent = 'Copy failed.'; });
+    };
+    var LBL = ['No', 'Partly', 'Yes'];
+    var md = '# Agentic integration readiness scorecard\n\n' +
+      '- **Date:** ' + today() + '\n- **Overall:** ' + pct + '% (' + lv[0] + ')\n- **What it means:** ' + lv[1] + '\n' +
+      (answered < n ? '- **Note:** ' + (n - answered) + ' unanswered question(s) were counted as No.\n' : '') +
+      '\n## Score by area\n\n| Area | Score | |\n|---|---|---|\n' +
+      res.map(function (r) { return '| ' + r.d.name + ' | ' + r.s + '/6 | ' + (r.s <= 2 ? 'Gap' : r.s <= 4 ? 'Partial' : 'Strong') + ' |'; }).join('\n') +
+      (gaps.length ? '\n\n## Next steps\n\n' + gaps.map(function (g, i) { return (i + 1) + '. **' + g.d.name + ':** ' + g.d.next + ' Guide: https://agenticintegrationhub.com' + g.d.link[0]; }).join('\n') : '\n\nNo major gaps. Focus on scaling patterns and multi-agent governance.') +
+      '\n\n## Answers\n\n' + DIMS.map(function (d) {
+        return '### ' + d.name + '\n\n' + d.q.map(function (q, qi) {
+          var el = form.querySelector('input[name="' + d.id + qi + '"]:checked');
+          return '- ' + (el ? LBL[+el.value] : 'Not answered') + ': ' + q;
+        }).join('\n');
+      }).join('\n\n') +
+      '\n\nReopen these answers: ' + location.href +
+      '\n\n---\n_Generated with the Agentic Integration Readiness Assessment at agenticintegrationhub.com. A self-assessment, not an audit._\n';
+    document.getElementById('raMd').onclick = function () {
+      document.getElementById('raMsg').textContent = download('agentic-readiness-scorecard.md', md) ? 'Scorecard downloaded.' : 'Download is not available in this browser.';
     };
     document.getElementById('raPrint').onclick = function () { window.print(); };
     if (!noScroll) out.scrollIntoView({ behavior: 'smooth', block: 'start' });

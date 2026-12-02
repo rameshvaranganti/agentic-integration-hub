@@ -225,6 +225,73 @@
   $('#psReset').addEventListener('click', () => { policy = clone(DEFAULT_POLICY); populate(); showPolicy(); render(); els.polMsg.textContent = 'Default policy restored.'; els.polMsg.className = 'small ps-ok'; });
   $('#psCopyAudit').addEventListener('click', async () => { try { await navigator.clipboard.writeText(els.audit.textContent); $('#psCopyAudit').textContent = 'Copied'; } catch (e) { $('#psCopyAudit').textContent = 'Copy unavailable'; } });
 
+  /* exports */
+  function download(name, text, type) {
+    try {
+      const blob = new Blob([text], { type: (type || 'text/markdown') + ';charset=utf-8' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      return true;
+    } catch (e) { return false; }
+  }
+  const ARG_KEYS = ['amount', 'target'];
+  const OPMAP = { '>': 'gt', '>=': 'gte', '<': 'lt', '<=': 'lte', '!=': 'ne', in: 'in', not_in: 'notIn' };
+  const EFF = { allow: 'allow', deny: 'deny', approve: 'approval_required' };
+  function toActionGate(p) {
+    const out = { version: (p.version || '1.0') + '-' + new Date().toISOString().slice(0, 10), description: 'Exported from the Agent Policy Simulator (agenticintegrationhub.com/agent-policy-simulator) for ' + (p.policy || 'policy') + '. Review tool and argument names against your MCP server before use.', defaultEffect: p.default === 'allow' ? 'allow' : 'deny', approvalTtlMinutes: 60, redact: ['iban', 'accountNumber', 'bankAccount', 'password', 'token'], tools: {} };
+    const notEnforced = [];
+    Object.keys(p.tools || {}).forEach(name => {
+      const kind = p.tools[name].kind === 'write' ? 'write' : 'read';
+      out.tools[name] = { effect: 'allow', class: kind };
+      if (kind === 'write') out.tools[name].idempotencyKeyArg = 'requestId';
+    });
+    (p.rules || []).forEach(r => {
+      const keys = Object.keys(r.when || {});
+      const toolCond = (r.when || {}).tool;
+      const tools = toolCond === undefined ? null : (typeof toolCond === 'string' ? [toolCond] : (toolCond && toolCond.in) || null);
+      const argKeys = keys.filter(k => k !== 'tool');
+      const translatable = tools && tools.every(t => out.tools[t]) && argKeys.every(k => ARG_KEYS.includes(k)) && argKeys.length <= 1;
+      if (!translatable) {
+        if (!(r.effect === 'allow' && keys.length === 1 && r.when['tool.kind'] === 'read')) notEnforced.push(r.id + ' (' + r.effect + '): ' + (r.reason || ''));
+        return;
+      }
+      tools.forEach(t => {
+        if (!argKeys.length) { const e = EFF[r.effect]; if (e !== 'allow') out.tools[t].effect = e; return; }
+        if (r.effect === 'allow') return;
+        const k = argKeys[0], c = r.when[k];
+        let when;
+        if (c !== null && typeof c === 'object' && !Array.isArray(c)) { const op = Object.keys(c)[0]; if (!OPMAP[op]) { notEnforced.push(r.id + ': unsupported operator ' + op); return; } when = { arg: k, [OPMAP[op]]: c[op] }; }
+        else when = { arg: k, eq: c };
+        (out.tools[t].rules = out.tools[t].rules || []).push({ id: r.id, when, effect: EFF[r.effect], reason: r.reason || '' });
+      });
+    });
+    const scopes = Object.keys(p.agents || {}).map(a => a + ': ' + (p.agents[a].tools || []).join(', ') + (p.agents[a].external ? ' (external)' : ''));
+    out['x-agenticintegrationhub'] = {
+      generatedBy: 'Agent Policy Simulator, agenticintegrationhub.com',
+      note: 'Agent Action Gate 0.1 decides per tool and per argument. Rules about user role, agent identity, instruction source, delegation depth or call rates are listed below; enforce them at your identity provider, MCP or agent gateway, or by running one gate per agent.',
+      notEnforcedByGate: notEnforced,
+      agentToolScopes: scopes
+    };
+    return out;
+  }
+  $('#psExportGate').addEventListener('click', () => {
+    const ok = download('actiongate.policy.json', JSON.stringify(toActionGate(policy), null, 2) + '\n', 'application/json');
+    const b = $('#psExportGate'); b.textContent = ok ? 'Exported: run actiongate policy check' : 'Download unavailable';
+    setTimeout(() => { b.textContent = 'Export policy for Agent Action Gate (JSON)'; }, 3500);
+  });
+  $('#psExportTest').addEventListener('click', () => {
+    const req = getReq(); const res = evaluate(req);
+    const md = '# Agent policy test: ' + req.agent + ' → ' + req.tool + '\n\n' +
+      '- **Date:** ' + new Date().toISOString().slice(0, 10) + '\n- **Policy:** ' + policy.policy + '@' + (policy.version || '1') + '\n- **Decision:** ' + LABEL[res.decision] + (res.alert ? ' + security alert' : '') + '\n\n' +
+      '## Request\n\n| Field | Value |\n|---|---|\n' + Object.keys(req).map(k => '| ' + k + ' | ' + req[k] + ' |').join('\n') +
+      '\n\n## Deciding rules\n\n' + res.matched.map(r => '- `' + r.id + '` ' + (r.reason || '') + (r.approver ? ' (approver: ' + r.approver + ')' : '')).join('\n') +
+      '\n\n## Full trace\n\n| Rule | Effect | Result |\n|---|---|---|\n' + res.trace.map(t => '| ' + t.id + ' | ' + t.effect + ' | ' + (t.effect === 'scope' ? (t.matched ? 'out of scope' : 'in scope') : (t.matched ? 'matched' : '-')) + ' |').join('\n') +
+      '\n\n## Audit record\n\n```json\n' + els.audit.textContent + '\n```\n\n---\n_Generated with the Agent Policy Simulator at agenticintegrationhub.com. Illustrative policy engine; confirm behaviour in your own gateway._\n';
+    const ok = download('agent-policy-test.md', md);
+    $('#psExportTest').textContent = ok ? 'Downloaded' : 'Download unavailable';
+    setTimeout(() => { $('#psExportTest').textContent = 'Download test record (Markdown)'; }, 2500);
+  });
+
   /* share link */
   $('#psShare').addEventListener('click', async () => {
     const q = new URLSearchParams(Object.entries(getReq()).map(([k, v]) => [k, String(v)]));
