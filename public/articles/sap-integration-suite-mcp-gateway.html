@@ -7,32 +7,33 @@
 <h2 id="what">What the MCP Gateway is, and what it is not</h2>
 <p>The MCP Gateway sits in the API layer of Integration Suite, in front of <strong>API artifacts</strong>: the API-centric integration design element that combines API policies (authentication, quotas, mediation) with integration steps (mapping, routing, retries) in one artifact, running on the SAP-managed Integration Cell or on Edge Integration Cell in your own landscape. MCP clients (agents and AI applications speaking JSON-RPC 2.0) and ordinary API clients (REST, OData) both arrive here. Behind it sit SAP cloud and on-premise APIs, third-party APIs, and connectivity through adapters, BTP destinations and the Cloud Connector.</p>
 <figure class="diagram">
-<svg viewBox="0 0 720 500" role="img" aria-labelledby="sgTitle sgDesc" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 720 518" role="img" aria-labelledby="sgTitle sgDesc" xmlns="http://www.w3.org/2000/svg">
 <title id="sgTitle">MCP Gateway and API artifacts in SAP Integration Suite</title>
-<desc id="sgDesc">Third-party agents, BTP-built agents and Joule Studio custom agents reach SAP through the API and MCP gateway layer of Integration Suite, which applies OIDC authentication, rate limits, payload protection and analytics. Behind it, a single API artifact combines API policies and integration steps, and runs on the SAP-managed Integration Cell or on Edge Integration Cell in the customer's landscape, before reaching S/4HANA, SuccessFactors, ECC via RFC, Ariba and third-party systems.</desc>
+<desc id="sgDesc">Third-party agents, BTP-built agents and Joule Studio custom agents reach SAP through the API, MCP and Agent Gateway layer of Integration Suite (the Agent Gateway carries inbound A2A delegation to Joule agents), which applies OIDC authentication, rate limits, payload protection and analytics. Behind it, a single API artifact combines API policies and integration steps, and runs on the SAP-managed Integration Cell or on Edge Integration Cell in the customer's landscape, before reaching S/4HANA, SuccessFactors, ECC via RFC, Ariba and third-party systems.</desc>
 <style>.b{fill:#112d43;stroke:#42667d;stroke-width:1.2}.e{fill:#0f3a3a;stroke:#4da9a1;stroke-width:1.4}.h{fill:#0f3a3a;stroke:#53e0b6;stroke-width:2}.r{fill:#1c2140;stroke:#7d6fd6;stroke-width:1.3}.t{fill:#e6f1f8;font:600 14px 'DM Sans',sans-serif}.s{fill:#a2b3c6;font:12px 'DM Sans',sans-serif}.l{stroke:#53e0b6;stroke-width:1.6;fill:none;marker-end:url(#sa)}</style>
 <defs><marker id="sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#53e0b6"/></marker></defs>
 <rect class="b" x="20" y="20" width="215" height="58" rx="10"/><text class="t" x="127" y="45" text-anchor="middle">Third-party agents</text><text class="s" x="127" y="64" text-anchor="middle">Copilot, custom, partner</text>
 <rect class="b" x="252" y="20" width="215" height="58" rx="10"/><text class="t" x="360" y="45" text-anchor="middle">Agents built on BTP</text><text class="s" x="360" y="64" text-anchor="middle">pro-code and low-code</text>
 <rect class="b" x="485" y="20" width="215" height="58" rx="10"/><text class="t" x="592" y="45" text-anchor="middle">Joule agents</text><text class="s" x="592" y="64" text-anchor="middle">Joule Studio custom agents</text>
 <path class="l" d="M127 78V118"/><path class="l" d="M360 78V118"/><path class="l" d="M592 78V118"/>
-<rect class="e" x="20" y="120" width="680" height="96" rx="12"/>
-<text class="t" x="360" y="146" text-anchor="middle">SAP Integration Suite · API &amp; MCP Gateway layer</text>
+<rect class="e" x="20" y="120" width="680" height="114" rx="12"/>
+<text class="t" x="360" y="146" text-anchor="middle">SAP Integration Suite · API, MCP &amp; Agent Gateway layer</text>
 <text class="s" x="360" y="168" text-anchor="middle">OIDC authentication · rate limiting · IP blocking · payload protection</text>
 <text class="s" x="360" y="186" text-anchor="middle">API composition · Developer Hub · logs, traces and analytics</text>
 <text class="s" x="360" y="204" text-anchor="middle">SAP-managed MCP infrastructure and spec updates</text>
-<path class="l" d="M360 216V250"/>
-<rect class="h" x="20" y="252" width="680" height="78" rx="12"/>
-<text class="t" x="360" y="278" text-anchor="middle">API artifact (API-centric integration)</text>
-<text class="s" x="360" y="298" text-anchor="middle">API policies + integration steps in one design element</text>
-<text class="s" x="360" y="316" text-anchor="middle">authentication · quotas · mediation · mapping · routing · retries</text>
-<path class="l" d="M187 330V352"/><path class="l" d="M532 330V352"/>
-<rect class="r" x="20" y="354" width="335" height="58" rx="10"/><text class="t" x="187" y="379" text-anchor="middle">Integration Cell</text><text class="s" x="187" y="398" text-anchor="middle">SAP-managed cloud runtime</text>
-<rect class="r" x="365" y="354" width="335" height="58" rx="10"/><text class="t" x="532" y="379" text-anchor="middle">Edge Integration Cell</text><text class="s" x="532" y="398" text-anchor="middle">customer-managed, in your own landscape</text>
-<path class="l" d="M187 412V434"/><path class="l" d="M532 412V434"/>
-<rect class="b" x="20" y="436" width="680" height="46" rx="10"/><text class="t" x="360" y="464" text-anchor="middle">S/4HANA · SuccessFactors · ECC (RFC) · Ariba · third-party systems</text>
+<text class="s" x="360" y="222" text-anchor="middle" style="fill:#53e0b6">Agent Gateway: inbound A2A from third-party agents to Joule agents (GA Oct 2026)</text>
+<path class="l" d="M360 234V268"/>
+<rect class="h" x="20" y="270" width="680" height="78" rx="12"/>
+<text class="t" x="360" y="296" text-anchor="middle">API artifact (API-centric integration)</text>
+<text class="s" x="360" y="316" text-anchor="middle">API policies + integration steps in one design element</text>
+<text class="s" x="360" y="334" text-anchor="middle">authentication · quotas · mediation · mapping · routing · retries</text>
+<path class="l" d="M187 348V370"/><path class="l" d="M532 348V370"/>
+<rect class="r" x="20" y="372" width="335" height="58" rx="10"/><text class="t" x="187" y="397" text-anchor="middle">Integration Cell</text><text class="s" x="187" y="416" text-anchor="middle">SAP-managed cloud runtime</text>
+<rect class="r" x="365" y="372" width="335" height="58" rx="10"/><text class="t" x="532" y="397" text-anchor="middle">Edge Integration Cell</text><text class="s" x="532" y="416" text-anchor="middle">customer-managed, in your own landscape</text>
+<path class="l" d="M187 430V452"/><path class="l" d="M532 430V452"/>
+<rect class="b" x="20" y="454" width="680" height="46" rx="10"/><text class="t" x="360" y="482" text-anchor="middle">S/4HANA · SuccessFactors · ECC (RFC) · Ariba · third-party systems</text>
 </svg>
-<figcaption>Agents reach systems of record only through the gateway layer and an API artifact, which combines the API policies of a proxy and the integration steps of an iFlow in one design element, running on the SAP-managed Integration Cell or on Edge Integration Cell. Classic API proxies and iFlows remain supported.</figcaption></figure>
+<figcaption>Agents reach systems of record only through the gateway layer and an API artifact, which combines the API policies of a proxy and the integration steps of an iFlow in one design element, running on the SAP-managed Integration Cell or on Edge Integration Cell. Classic API proxies and iFlows remain supported. SAP Enterprise AI Gateway, with GA planned for Q1 2027, is planned to govern API, MCP, A2A and model traffic from one control layer.</figcaption></figure>
 <h3 id="api-artifacts">API artifacts: one artifact instead of a proxy plus an iFlow</h3>
 <p>Until now, exposing an integration as a governed API meant two separate pieces: an API proxy in API Management for security and traffic policies, and an iFlow in Cloud Integration for the integration logic. SAP's own July 2026 update describes the result: two loosely coupled capabilities, two messages per call (one for the proxy, one for the iFlow) and two observability planes. API-centric integration converges them.</p>
 <table><thead><tr><th>Aspect</th><th>Classic: API proxy + iFlow</th><th>API-centric: API artifact</th></tr></thead><tbody>

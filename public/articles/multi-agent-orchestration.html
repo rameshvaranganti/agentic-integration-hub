@@ -19,17 +19,17 @@
 <p>In practice, enterprises mix these. A common and safe combination is a workflow-led backbone for the steps that must always happen in order, with a supervisor agent handling exceptions that need investigation.</p>
 
 <h2 id="architecture">Reference architecture</h2>
-<figure class="diagram"><svg viewBox="0 0 720 520" role="img" aria-labelledby="maoT maoD" xmlns="http://www.w3.org/2000/svg"><title id="maoT">Multi-agent orchestration reference architecture</title><desc id="maoD">A trigger starts an orchestrator agent, which delegates A2A tasks to procurement, finance and partner agents. Their MCP tool calls pass through a gateway that consults a policy engine and a human approval inbox before reaching integration flows and systems of record. A trace and audit rail spans all layers.</desc>
+<figure class="diagram"><svg viewBox="0 0 720 520" role="img" aria-labelledby="maoT maoD" xmlns="http://www.w3.org/2000/svg"><title id="maoT">Multi-agent orchestration reference architecture</title><desc id="maoD">A trigger starts an orchestrator agent, which delegates A2A tasks through an agent gateway (Agent Card checks, delegation policy) to procurement, finance and partner agents. Their MCP tool calls pass through a gateway that consults a policy engine and a human approval inbox before reaching integration flows and systems of record. A trace and audit rail spans all layers.</desc>
 <style>.b{fill:#112d43;stroke:#42667d;stroke-width:1.2}.e{fill:#0f3a3a;stroke:#4da9a1;stroke-width:1.2}.h{fill:#0f3a3a;stroke:#53e0b6;stroke-width:2}.p{fill:#2a2340;stroke:#9b8cff;stroke-width:1.2}.t{fill:#e6f1f8;font:600 15px 'DM Sans',sans-serif}.s{fill:#a2b3c6;font:13px 'DM Sans',sans-serif}.k{fill:#53e0b6;font:700 12px 'DM Sans',sans-serif}.l{stroke:#53e0b6;stroke-width:1.6;fill:none;marker-end:url(#ma)}.d{stroke:#9b8cff;stroke-width:1.4;fill:none;stroke-dasharray:5 4;marker-end:url(#mb)}</style>
 <defs><marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#53e0b6"/></marker><marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9b8cff"/></marker></defs>
 <rect class="e" x="20" y="16" width="270" height="56" rx="10"/><text class="t" x="155" y="40" text-anchor="middle">Trigger</text><text class="s" x="155" y="59" text-anchor="middle">user, schedule or business event</text>
 <rect class="h" x="330" y="16" width="370" height="56" rx="10"/><text class="t" x="515" y="40" text-anchor="middle">Orchestrator agent</text><text class="s" x="515" y="59" text-anchor="middle">plans · delegates · tracks task state</text>
 <path class="l" d="M290 44H328"/>
-<text class="k" x="608" y="100">A2A tasks</text>
+<rect x="20" y="84" width="680" height="24" rx="8" fill="#122a3f" stroke="#53e0b6" stroke-width="1.2"/><text x="360" y="101" text-anchor="middle" style="fill:#e6f1f8;font:600 12.5px 'DM Sans',sans-serif">Agent gateway · A2A tasks · Agent Card checks · delegation policy</text><path class="l" d="M515 72V82"/>
 <rect class="b" x="20" y="120" width="215" height="62" rx="10"/><text class="t" x="127" y="146" text-anchor="middle">Procurement agent</text><text class="s" x="127" y="166" text-anchor="middle">PO, goods receipt</text>
 <rect class="b" x="252" y="120" width="215" height="62" rx="10"/><text class="t" x="359" y="146" text-anchor="middle">Finance agent</text><text class="s" x="359" y="166" text-anchor="middle">payment requests</text>
 <rect class="b" x="485" y="120" width="215" height="62" rx="10"/><text class="t" x="592" y="146" text-anchor="middle">Partner agent</text><text class="s" x="592" y="166" text-anchor="middle">supplier's own platform</text>
-<path class="l" d="M440 72L140 118"/><path class="l" d="M480 72L362 118"/><path class="l" d="M560 72L592 118"/>
+<path class="l" d="M127 108V118"/><path class="l" d="M359 108V118"/><path class="d" d="M592 108V118"/>
 <text class="k" x="30" y="214">MCP tool calls</text>
 <rect class="b" x="20" y="226" width="447" height="70" rx="12"/><text class="t" x="243" y="254" text-anchor="middle">MCP &amp; API gateway</text><text class="s" x="243" y="276" text-anchor="middle">identity · per-tool authorization · limits · redaction</text>
 <path class="l" d="M127 182V224"/><path class="l" d="M359 182V224"/>
@@ -42,7 +42,7 @@
 <rect class="e" x="20" y="400" width="680" height="56" rx="10"/><text class="t" x="360" y="424" text-anchor="middle">Systems of record</text><text class="s" x="360" y="443" text-anchor="middle">ERP · accounts payable · supplier master · supplier portal</text>
 <path class="l" d="M243 378V398"/>
 <rect x="20" y="472" width="680" height="34" rx="8" fill="none" stroke="#3d5a70" stroke-dasharray="5 4"/><text class="s" x="360" y="494" text-anchor="middle">Trace and audit: one correlation ID across every agent, tool call, approval and system</text>
-</svg><figcaption>The orchestrator never calls systems of record directly. Specialist agents reach them only through the gateway, and the partner agent works on its own platform, reached over A2A.</figcaption></figure>
+</svg><figcaption>The orchestrator never calls systems of record directly. Specialist agents reach them only through the gateway, and every delegation, including to the partner agent on its own platform, passes the agent gateway.</figcaption></figure>
 <p>Three design choices matter most. First, the <strong>orchestrator has almost no tools of its own</strong>: it plans and delegates, but posting, paying and updating are done by domain agents with narrow permissions. Second, <strong>agent-to-agent delegation and tool access are separate channels</strong>: A2A for handing tasks between agents, MCP through the gateway for touching systems. Third, <strong>policy is evaluated outside the agents</strong>, so a manipulated agent cannot talk its way past a rule.</p>
 
 <h2 id="example">Worked example: a supplier invoice exception</h2>

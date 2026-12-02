@@ -19,12 +19,12 @@
 <figure class="diagram">
 <svg viewBox="0 0 720 470" role="img" aria-labelledby="aiTitle aiDesc" xmlns="http://www.w3.org/2000/svg">
 <title id="aiTitle">Agentic integration reference architecture</title>
-<desc id="aiDesc">Enterprise agents and partner agents exchange tasks over A2A. Agent requests pass through identity and policy, then an MCP gateway and API gateway, then integration services and events, before reaching ERP, HR, CRM and finance systems. Observability and audit span every layer.</desc>
+<desc id="aiDesc">Enterprise agents and partner agents exchange tasks over A2A through an agent gateway that verifies Agent Cards and applies delegation policy. Agent requests pass through identity and policy, then an MCP gateway and API gateway, then integration services and events, before reaching ERP, HR, CRM and finance systems. Observability and audit span every layer.</desc>
 <style>.b{fill:#112d43;stroke:#42667d;stroke-width:1.2}.e{fill:#0f3a3a;stroke:#4da9a1;stroke-width:1.4}.r{fill:none;stroke:#3d5a70;stroke-width:1.2;stroke-dasharray:4 4}.t{fill:#e6f1f8;font:600 14px 'DM Sans',sans-serif}.s{fill:#a2b3c6;font:12px 'DM Sans',sans-serif}.l{stroke:#53e0b6;stroke-width:1.6;fill:none;marker-end:url(#wa)}</style>
 <defs><marker id="wa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#53e0b6"/></marker></defs>
 <rect class="e" x="40" y="20" width="250" height="58" rx="10"/><text class="t" x="165" y="45" text-anchor="middle">Enterprise agents &amp; copilots</text><text class="s" x="165" y="64" text-anchor="middle">act for users or autonomously</text>
 <rect class="e" x="430" y="20" width="250" height="58" rx="10"/><text class="t" x="555" y="45" text-anchor="middle">Partner / platform agents</text><text class="s" x="555" y="64" text-anchor="middle">other vendors and companies</text>
-<path class="l" d="M290 49H428"/><text class="s" x="360" y="40" text-anchor="middle">A2A tasks</text>
+<path class="l" d="M290 49H301"/><rect class="b" x="303" y="30" width="114" height="38" rx="8"/><text class="t" x="360" y="46" text-anchor="middle" style="font-size:12.5px">Agent gateway</text><text class="s" x="360" y="61" text-anchor="middle" style="font-size:10.5px">A2A · Agent Cards</text><path class="l" d="M417 49H428"/><text class="s" x="360" y="24" text-anchor="middle">A2A tasks</text>
 <path class="l" d="M165 78V112"/><path class="l" d="M555 78V112"/>
 <rect class="b" x="40" y="114" width="640" height="46" rx="10"/><text class="t" x="360" y="142" text-anchor="middle">Identity · policy · approvals · human-in-the-loop</text>
 <path class="l" d="M200 160V194"/><path class="l" d="M520 160V194"/>

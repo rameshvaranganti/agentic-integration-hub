@@ -235,10 +235,10 @@
    "summary": "An agent hands a task to another agent on a different platform or in another company using A2A, exchanging tasks and artifacts rather than sharing tools or credentials.",
    "diagram": [
     "Your agent",
-    "Agent Card discovery",
+    "Agent gateway: verify Agent Card, policy",
     "A2A task",
     "Partner agent (own platform)",
-    "Artifact back"
+    "Artifact back (untrusted input)"
    ],
    "use": [
     "Work crosses teams, platforms or companies (suppliers, logistics, banks)",
