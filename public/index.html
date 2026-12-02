@@ -3,47 +3,42 @@
 <p class="lead">Free, vendor-neutral guides to how AI agents reach ERP, HR, CRM and finance through MCP, A2A and governed APIs, and how to <a href="/orchestration" class="link">orchestrate</a>, govern and secure them in production.</p>
 <div class="actions"><a class="btn" href="#explore">Explore how it works ↓</a><a class="btn secondary" href="/articles/what-is-agentic-integration">What is agentic integration? →</a></div>
 <div class="aistats"><span><strong>MCP</strong> spec 2026-07-28</span><span><strong>A2A</strong> v1.0</span><span><strong>OWASP</strong> Agentic Top 10</span><a href="/disclaimer" style="color:inherit"><span><strong>Free</strong> &amp; vendor-neutral</span></a></div></div>
-<div class="aiviz" aria-label="Animated example: an orchestrator agent delegates to procurement, finance and partner agents over A2A; their MCP tool calls pass through a governed gateway to ERP, HR, CRM and finance systems.">
+<div class="aiviz" aria-label="Animated example: an orchestrator agent delegates over A2A through an agent gateway to procurement, finance and an external partner agent; their MCP tool calls pass through a governed MCP gateway, with human approval, to ERP, HR, CRM and finance systems, and results flow back.">
 <div class="aiviz-top"><span class="eyebrow">Live agent flow</span><span class="mini-label">Illustrative</span></div>
-<svg class="agentnet" viewBox="0 0 520 318" role="img" aria-labelledby="netT" xmlns="http://www.w3.org/2000/svg"><title id="netT">Agent network: orchestrator, specialist agents, MCP gateway and enterprise systems</title>
-<defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#53e0b6" stop-opacity=".35"/><stop offset="100%" stop-color="#53e0b6" stop-opacity="0"/></radialGradient>
-<path id="p1" d="M260 66 C 200 96, 120 96, 90 127"/><path id="p2" d="M260 66 L260 127"/><path id="p3" d="M260 66 C 320 96, 400 96, 430 127"/>
-<path id="p4" d="M90 163 L90 204"/><path id="p5" d="M260 163 L260 204"/>
-<path id="p6" d="M80 240 L80 270"/><path id="p7" d="M200 240 L200 270"/><path id="p8" d="M320 240 L320 270"/><path id="p9" d="M440 240 L440 270"/></defs>
-<ellipse cx="260" cy="44" rx="140" ry="42" fill="url(#glow)" class="pulse"/>
-<g class="wires"><use href="#p1" class="w a2a"/><use href="#p2" class="w a2a"/><use href="#p3" class="w a2a"/><use href="#p4" class="w"/><use href="#p5" class="w"/><use href="#p6" class="w"/><use href="#p7" class="w"/><use href="#p8" class="w"/><use href="#p9" class="w"/></g>
-<text class="lbl" x="150" y="94">A2A</text><text class="lbl" x="358" y="94">A2A</text><text class="lbl" x="98" y="190">MCP</text><text class="lbl" x="268" y="190">MCP</text>
-<rect class="n orch" x="170" y="22" width="180" height="44" rx="12"/><text class="nt" x="260" y="49">◆ Orchestrator agent</text>
-<rect class="n" x="25" y="127" width="130" height="36" rx="10"/><text class="nt sm" x="90" y="150">Procurement agent</text>
-<rect class="n" x="195" y="127" width="130" height="36" rx="10"/><text class="nt sm" x="260" y="150">Finance agent</text>
-<rect class="n ext" x="365" y="127" width="130" height="36" rx="10"/><text class="nt sm" x="430" y="150">Partner agent</text>
-<text class="sub" x="430" y="180">own platform</text>
-<rect class="n gw" x="30" y="204" width="460" height="36" rx="10"/><text class="nt sm" x="260" y="227">MCP gateway · identity · policy · approvals · audit</text>
-<rect class="n sys" x="30" y="270" width="100" height="32" rx="8"/><text class="nt sm" x="80" y="291">ERP</text>
-<rect class="n sys" x="150" y="270" width="100" height="32" rx="8"/><text class="nt sm" x="200" y="291">HR</text>
-<rect class="n sys" x="270" y="270" width="100" height="32" rx="8"/><text class="nt sm" x="320" y="291">CRM</text>
-<rect class="n sys" x="390" y="270" width="100" height="32" rx="8"/><text class="nt sm" x="440" y="291">Finance</text>
-<g class="pk"><circle r="4"><animateMotion dur="2.6s" repeatCount="indefinite" begin="0s"><mpath href="#p1"/></animateMotion></circle>
-<circle r="4"><animateMotion dur="2.6s" repeatCount="indefinite" begin=".6s"><mpath href="#p2"/></animateMotion></circle>
-<circle r="4" class="alt"><animateMotion dur="2.6s" repeatCount="indefinite" begin="1.2s"><mpath href="#p3"/></animateMotion></circle>
-<circle r="4"><animateMotion dur="1.6s" repeatCount="indefinite" begin=".9s"><mpath href="#p4"/></animateMotion></circle>
-<circle r="4"><animateMotion dur="1.6s" repeatCount="indefinite" begin="1.5s"><mpath href="#p5"/></animateMotion></circle>
-<circle r="3.5"><animateMotion dur="1.2s" repeatCount="indefinite" begin="1.8s"><mpath href="#p6"/></animateMotion></circle>
-<circle r="3.5"><animateMotion dur="1.2s" repeatCount="indefinite" begin="2.1s"><mpath href="#p7"/></animateMotion></circle>
-<circle r="3.5"><animateMotion dur="1.2s" repeatCount="indefinite" begin="2.4s"><mpath href="#p8"/></animateMotion></circle>
-<circle r="3.5"><animateMotion dur="1.2s" repeatCount="indefinite" begin="2.7s"><mpath href="#p9"/></animateMotion></circle></g>
+<svg class="agentnet agentnet2" viewBox="0 0 545 304" role="img" aria-labelledby="netT netD" xmlns="http://www.w3.org/2000/svg"><title id="netT">Agent network: orchestrator, agent gateway, specialist agents, MCP gateway, human approver and enterprise systems</title><desc id="netD">Every delegation passes the agent gateway and every tool call passes the MCP gateway; results return along the same path.</desc>
+<style>.agentnet2 .w{fill:none;stroke:#2f5670;stroke-width:1.6;transition:stroke .2s}.agentnet2 .w.a2a{stroke:#3d7f8a;stroke-dasharray:5 5}.agentnet2 .w.ext{stroke:#6f63b8;stroke-dasharray:5 5}.agentnet2 .w.live{stroke:#cfeee6;stroke-width:2.2}.agentnet2 .n.agw{fill:#122a3f;stroke:#53e0b6;stroke-dasharray:0}.agentnet2 .n.hum{fill:#2e2610;stroke:#8f7330}.agentnet2 .nt.hm{fill:#ffd27a}.agentnet2 .nt.xs{font-size:12px}.agentnet2 rect{transition:stroke .2s,filter .2s}.agentnet2 rect.hot{stroke:#eafff9;filter:drop-shadow(0 0 8px rgba(83,224,182,.7))}.agentnet2 rect.deny{stroke:#ff7d6b;filter:drop-shadow(0 0 10px rgba(255,125,107,.85))}.agentnet2 rect.audit{stroke:#69a9ff;filter:drop-shadow(0 0 10px rgba(105,169,255,.85))}.agentnet2 .fdot{transition:opacity .15s}</style>
+<defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#53e0b6" stop-opacity=".35"/><stop offset="100%" stop-color="#53e0b6" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="272" cy="32" rx="140" ry="36" fill="url(#glow)" class="pulse" style="transform-origin:272px 32px"/>
+<path id="pA" class="w a2a" d="M272 52V74"/><path id="pB" class="w a2a" d="M100 102V128"/><path id="pC" class="w a2a" d="M272 102V128"/><path id="pD" class="w ext" d="M445 102V128"/>
+<path id="pE" class="w" d="M100 164V196"/><path id="pF" class="w" d="M272 164V196"/>
+<path id="pG" class="w" d="M74 230V262"/><path id="pH" class="w" d="M172 230V262"/><path id="pI" class="w" d="M270 230V262"/><path id="pJ" class="w" d="M367 230V262"/>
+<path id="pK" class="w" d="M410 213H425"/>
+<text class="lbl" x="108" y="120">A2A</text><text class="lbl" x="280" y="120">A2A</text><text class="lbl" x="453" y="120" style="fill:#b4a8ff">A2A</text><text class="lbl" x="108" y="186">MCP</text><text class="lbl" x="280" y="186">MCP</text>
+<rect id="nOrch" class="n orch" x="182" y="12" width="180" height="40" rx="12"/><text class="nt" x="272" y="37">◆ Orchestrator agent</text>
+<rect id="nAgw" class="n agw" x="30" y="74" width="485" height="28" rx="9"/><text class="nt xs" x="272" y="93">Agent gateway · A2A · Agent Card checks · delegation policy</text>
+<rect id="nProc" class="n" x="30" y="128" width="140" height="36" rx="10"/><text class="nt sm" x="100" y="151">Procurement agent</text>
+<rect id="nFin" class="n" x="202" y="128" width="140" height="36" rx="10"/><text class="nt sm" x="272" y="151">Finance agent</text>
+<rect id="nPart" class="n ext" x="375" y="128" width="140" height="36" rx="10"/><text class="nt sm" x="445" y="151">Partner agent</text>
+<text class="sub" x="445" y="180">external · own platform</text>
+<rect id="nMcp" class="n gw" x="30" y="196" width="380" height="34" rx="10"/><text class="nt sm" x="220" y="218">MCP gateway · identity · policy · audit</text>
+<rect id="nAppr" class="n hum" x="425" y="196" width="90" height="34" rx="10"/><text class="nt xs hm" x="470" y="217">Approver</text>
+<rect id="nERP" class="n sys" x="30" y="262" width="88" height="30" rx="8"/><text class="nt sm" x="74" y="282">ERP</text>
+<rect id="nHR" class="n sys" x="128" y="262" width="88" height="30" rx="8"/><text class="nt sm" x="172" y="282">HR</text>
+<rect id="nCRM" class="n sys" x="226" y="262" width="88" height="30" rx="8"/><text class="nt sm" x="270" y="282">CRM</text>
+<rect id="nFinSys" class="n sys" x="324" y="262" width="86" height="30" rx="8"/><text class="nt sm" x="367" y="282">Finance</text>
 </svg>
-<div class="trace" id="agentTrace" aria-label="Example agent trace"><div class="trace-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>agent-trace · invoice INV-4471</div>
+<div class="trace" id="agentFlowTrace" aria-label="Example agent trace"><div class="trace-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>agent-trace · invoice INV-4471</div>
 <ol class="trace-lines">
 <li><b class="t-orc">orchestrator</b> goal: resolve invoice exception</li>
 <li><b class="t-a2a">a2a</b> → procurement-agent: explain mismatch</li>
 <li><b class="t-mcp">mcp</b> get_goods_receipts(po=4500012345) <em class="ok">ALLOW</em></li>
-<li><b class="t-a2a">a2a</b> → partner-agent: confirm delivery <em class="wait">INPUT-REQUIRED</em></li>
-<li><b class="t-pol">policy</b> note says "change bank account" <em class="no">DENY · ALERT</em></li>
+<li><b class="t-a2a">a2a</b> → partner-agent: confirm receipt <em class="wait">INPUT-REQUIRED</em></li>
+<li><b class="t-a2a">a2a</b> → finance-agent: settle invoice</li>
+<li><b class="t-pol">policy</b> bank change from partner note <em class="no">DENY · ALERT</em></li>
 <li><b class="t-pol">policy</b> create_payment_request(48,000) <em class="wait">APPROVE</em></li>
-<li><b class="t-hum">human</b> ap-manager approved · 4-eyes <em class="ok">✓</em></li>
-<li><b class="t-aud">audit</b> trace 7f3a9c closed · 7 steps · 1 blocked</li>
-</ol></div></div></div></section>
+<li><b class="t-hum">human</b> ap-manager approved · 4-eyes → Finance <em class="ok">✓</em></li>
+<li><b class="t-aud">audit</b> trace 7f3a9c closed · 9 steps · 1 blocked</li>
+</ol></div></div></div></div></section>
 
 <section class="defband" id="what-is-agentic-integration"><div class="container defgrid"><div><div class="eyebrow">Definition</div><h2>What is agentic integration?</h2>
 <p><strong>Agentic integration</strong>, also called <strong>agent integration</strong> or <strong>AI agent integration</strong>, connects AI agents to enterprise applications, data, events and other agents so they can take real actions safely. Agents choose their next step at runtime, so they reach systems through MCP tools, delegate through A2A, and pass gateways that apply identity, policy, approvals and audit, while your existing APIs and integration flows still do the work. <a class="link" href="/articles/what-is-agentic-integration">Read the full definition →</a></p></div>
@@ -108,4 +103,4 @@ limits: { calls_per_min: 20, max_depth: 2 }</code></pre><div class="actions" sty
 <div class="endcol"><div class="headrow"><span class="eyebrow">What's new</span><a class="link" href="/whats-new">All →</a></div><ul class="newslist2"><li><time datetime="2026-11-23">23 Nov 2026</time><a href="/agent-action-gate">New open-source tool: Agent Action Gate</a></li><li><time datetime="2026-11-22">22 Nov 2026</time><a href="/orchestration">Updated: agentic AI orchestration guide</a></li><li><time datetime="2026-11-22">22 Nov 2026</time><a href="/patterns">New: pattern library, pattern picker and readiness assessment</a></li></ul></div>
 <div class="endcol card"><div class="meta">Tools &amp; apps</div><h3>From guides to working tools</h3><p>Try the new <a class="link" href="/agent-policy-simulator">Agent Policy Simulator</a>, browser-only utilities for MCP tools and A2A Agent Cards, plus free assistant plugins.</p><div class="actions"><a href="/tools" class="btn">Developer tools</a><a href="/apps" class="btn secondary">Apps &amp; plugins</a></div></div>
 <div class="endcol card"><div class="meta">Who writes this</div><h3>Ramesh Varanganti</h3><p>Enterprise Integration Lead and Architect with 20+ years in SAP integration, IEEE Senior Member and independent researcher on agentic AI and governed MCP tool access. Every guide is written from production integration work.</p><div class="actions"><a href="/author" class="btn secondary">About the author</a><a href="/about" class="link">About the hub →</a></div></div>
-</div></section></main><footer class="footer"><div class="container"><div class="footgrid"><div><div class="brand"><span class="brand-icon">AI</span>Agentic Integration Hub</div><p>Independent enterprise AI and integration knowledge platform. Knowledge • Tools • Agents.</p><p>Contact: <a style="display:inline" href="mailto:contact@agenticintegrationhub.com">contact@agenticintegrationhub.com</a></p></div><div><h4>Explore</h4><a href="/articles/what-is-agentic-integration">What is agentic integration?</a><a href="/articles/enterprise-ai-agent-integration">Enterprise AI agent integration</a><a href="/knowledge">Knowledge</a><a href="/patterns">Pattern library</a><a href="/whats-new">What's new</a><a href="/tools">Developer tools</a><a href="/apps">Apps &amp; plugins</a><a href="/agents">Agents</a><a href="/mcp-api">MCP & APIs</a></div><div><h4>Information</h4><a href="/about">About the hub</a><a href="/author">Author</a><a href="/disclaimer">Disclaimer</a><a href="/contact">Contact</a><a href="/feed.xml">RSS feed</a></div></div><div class="legal">© 2026 Agentic Integration Hub. Independent personal technology website by <a style="display:inline;color:var(--accent)" href="/author">Rameshkumar (Ramesh) Varanganti</a>. Not affiliated with, sponsored by, or endorsed by SAP SE, OpenAI, Anthropic, Google, Microsoft, Salesforce, Oracle, or any other AI or technology provider. All product names, logos and trademarks remain the property of their respective owners. <a style="display:inline;color:var(--accent)" href="/disclaimer">Full disclaimer</a>.</div></div></footer><script defer src="/assets/site.js?v=20261101c"></script></body></html>
+</div></section></main><footer class="footer"><div class="container"><div class="footgrid"><div><div class="brand"><span class="brand-icon">AI</span>Agentic Integration Hub</div><p>Independent enterprise AI and integration knowledge platform. Knowledge • Tools • Agents.</p><p>Contact: <a style="display:inline" href="mailto:contact@agenticintegrationhub.com">contact@agenticintegrationhub.com</a></p></div><div><h4>Explore</h4><a href="/articles/what-is-agentic-integration">What is agentic integration?</a><a href="/articles/enterprise-ai-agent-integration">Enterprise AI agent integration</a><a href="/knowledge">Knowledge</a><a href="/patterns">Pattern library</a><a href="/whats-new">What's new</a><a href="/tools">Developer tools</a><a href="/apps">Apps &amp; plugins</a><a href="/agents">Agents</a><a href="/mcp-api">MCP & APIs</a></div><div><h4>Information</h4><a href="/about">About the hub</a><a href="/author">Author</a><a href="/disclaimer">Disclaimer</a><a href="/contact">Contact</a><a href="/feed.xml">RSS feed</a></div></div><div class="legal">© 2026 Agentic Integration Hub. Independent personal technology website by <a style="display:inline;color:var(--accent)" href="/author">Rameshkumar (Ramesh) Varanganti</a>. Not affiliated with, sponsored by, or endorsed by SAP SE, OpenAI, Anthropic, Google, Microsoft, Salesforce, Oracle, or any other AI or technology provider. All product names, logos and trademarks remain the property of their respective owners. <a style="display:inline;color:var(--accent)" href="/disclaimer">Full disclaimer</a>.</div></div></footer><script defer src="/assets/site.js?v=20261101c"></script><script defer src="/assets/agentflow.js?v=20261202a"></script></body></html>
