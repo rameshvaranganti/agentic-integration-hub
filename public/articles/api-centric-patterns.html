@@ -1,2 +1,191 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f"><meta name="description" content="API-centric integration patterns for agent-enabled workflows: contract-first design, OAuth scopes, idempotency, throttling and event-based processing."><meta name="author" content="Rameshkumar Varanganti"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://agenticintegrationhub.com/articles/api-centric-patterns"><meta property="og:image" content="https://agenticintegrationhub.com/assets/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Agentic Integration Hub: agentic integration and AI agent integration guides"><meta name="twitter:image" content="https://agenticintegrationhub.com/assets/og-image.png"><meta property="og:site_name" content="Agentic Integration Hub"><meta property="og:type" content="article"><meta property="og:title" content="API-Centric Integration Patterns for AI Agents"><meta property="og:description" content="API-centric integration patterns for agent-enabled workflows: contract-first design, OAuth scopes, idempotency, throttling and event-based processing."><meta property="og:url" content="https://agenticintegrationhub.com/articles/api-centric-patterns"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="API-Centric Integration Patterns for AI Agents"><meta name="twitter:description" content="API-centric integration patterns for agent-enabled workflows: contract-first design, OAuth scopes, idempotency, throttling and event-based processing."><meta property="article:author" content="https://agenticintegrationhub.com/author"><meta property="article:modified_time" content="2026-10-31"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://agenticintegrationhub.com/articles/api-centric-patterns#article","headline":"API-Centric Integration Patterns for AI Agents","description":"API-centric integration patterns for agent-enabled workflows: contract-first design, OAuth scopes, idempotency, throttling and event-based processing.","url":"https://agenticintegrationhub.com/articles/api-centric-patterns","mainEntityOfPage":"https://agenticintegrationhub.com/articles/api-centric-patterns","inLanguage":"en","datePublished":"2026-10-01","dateModified":"2026-10-31","author":{"@type":"Person","@id":"https://agenticintegrationhub.com/author#person","name":"Rameshkumar Varanganti","url":"https://agenticintegrationhub.com/author"},"publisher":{"@type":"Person","@id":"https://agenticintegrationhub.com/author#person","name":"Rameshkumar Varanganti"},"isPartOf":{"@id":"https://agenticintegrationhub.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://agenticintegrationhub.com/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://agenticintegrationhub.com/knowledge"},{"@type":"ListItem","position":3,"name":"API-Centric Integration Patterns for AI Agents","item":"https://agenticintegrationhub.com/articles/api-centric-patterns"}]}]}</script><title>API-Centric Integration Patterns for AI Agents</title><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Agentic Integration Hub" href="/feed.xml"><link rel="stylesheet" href="/assets/styles.css?v=20261123a"></head><body><header class="header"><div class="container nav"><a class="brand" href="/" aria-label="Home"><span class="brand-icon">AI</span><span>Agentic<br>Integration Hub</span></a><button class="navbutton" id="menuBtn" aria-controls="navLinks" aria-expanded="false">☰ Menu</button><nav class="navlinks" id="navLinks" aria-label="Main navigation"><a href="/" class="">Home</a><a href="/knowledge" class="">Knowledge</a><a href="/patterns" class="">Patterns</a><a href="/tools" class="">Tools</a><a href="/agents" class="">Agents</a><a href="/mcp-api" class="">MCP & APIs</a><a href="/orchestration" class="">Orchestration</a><a href="/research" class="">Research</a><a href="/about" class="">About</a></nav></div></header><main><section class="pagehero"><div class="container"><div class="eyebrow">APIs & Integration</div><h1>API-Centric Integration Patterns</h1><p>Build governed APIs that connect enterprise applications and agent-enabled workflows.</p></div></section><div class="container article"><p class="byline">By <a href="/author">Rameshkumar Varanganti</a> · Enterprise Integration Lead &amp; Architect · Updated <time datetime="2026-10-31">31 October 2026</time></p><div class="notice"><strong>2026 update.</strong> To expose these APIs to agents see <a href="/articles/mcp-gateway-basics">MCP gateway architecture</a> and, on SAP, <a href="/articles/sap-integration-suite-mcp-gateway">SAP Integration Suite MCP Gateway</a>.</div><p>API-centric integration treats API contracts as a managed interface to business capabilities. Keep externally exposed endpoints stable while internal transformations, orchestration and adapters evolve.</p><h2>Core elements</h2><ul><li>Contract-first design and predictable versioning.</li><li>OAuth 2.0 or other context-appropriate authentication and scope-based authorization.</li><li>Request validation, quotas, throttling and observability.</li><li>Idempotency for business operations and deliberate retry behavior.</li><li>Event-based processing when synchronous APIs cannot meet latency or reliability requirements.</li></ul><h2>Example sequence</h2><pre>Consumer → API Gateway → Integration Service → ERP / CRM
-                          ↘ Monitoring & Error Handling</pre><p>For MCP-enabled APIs, apply an explicit tool contract and separate discovery from authorization.</p><div class="authorbox"><div class="avatar" aria-hidden="true">RV</div><div><strong><a href="/author">Rameshkumar Varanganti</a></strong><p>Enterprise Integration Lead and Architect with 20+ years in SAP integration (BTP Integration Suite, CPI, PI/PO, API Management, Event Mesh). Writes about agentic integration, MCP and AI governance.</p></div></div><p><a class="link" href="/knowledge">← Back to knowledge library</a></p></div></main><footer class="footer"><div class="container"><div class="footgrid"><div><div class="brand"><span class="brand-icon">AI</span>Agentic Integration Hub</div><p>Independent enterprise AI and integration knowledge platform. Knowledge • Tools • Agents.</p><p>Contact: <a style="display:inline" href="mailto:contact@agenticintegrationhub.com">contact@agenticintegrationhub.com</a></p></div><div><h4>Explore</h4><a href="/articles/what-is-agentic-integration">What is agentic integration?</a><a href="/articles/enterprise-ai-agent-integration">Enterprise AI agent integration</a><a href="/knowledge">Knowledge</a><a href="/patterns">Pattern library</a><a href="/whats-new">What's new</a><a href="/tools">Developer tools</a><a href="/apps">Apps &amp; plugins</a><a href="/agents">Agents</a><a href="/mcp-api">MCP & APIs</a></div><div><h4>Information</h4><a href="/about">About the hub</a><a href="/author">Author</a><a href="/disclaimer">Disclaimer</a><a href="/contact">Contact</a><a href="/feed.xml">RSS feed</a></div></div><div class="legal">© 2026 Agentic Integration Hub. Independent personal technology website by <a style="display:inline;color:var(--accent)" href="/author">Rameshkumar (Ramesh) Varanganti</a>. Not affiliated with, sponsored by, or endorsed by SAP SE, OpenAI, Anthropic, Google, Microsoft, Salesforce, Oracle, or any other AI or technology provider. All product names, logos and trademarks remain the property of their respective owners. <a style="display:inline;color:var(--accent)" href="/disclaimer">Full disclaimer</a>.</div></div></footer><script defer src="/assets/site.js?v=20261101c"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f"><meta name="description" content="Eight API patterns for apps and AI agents, the API standards that matter in December 2026, an agent-readiness checklist, and how APIs become MCP tools."><meta name="author" content="Rameshkumar Varanganti"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://agenticintegrationhub.com/articles/api-centric-patterns"><meta property="og:image" content="https://agenticintegrationhub.com/assets/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Agentic Integration Hub: agentic integration and AI agent integration guides"><meta name="twitter:image" content="https://agenticintegrationhub.com/assets/og-image.png"><meta property="og:site_name" content="Agentic Integration Hub"><meta property="og:type" content="article"><meta property="og:title" content="API-Centric Integration Patterns for AI Agents (2026)"><meta property="og:description" content="Eight API patterns for apps and AI agents, the API standards that matter in December 2026, an agent-readiness checklist, and how APIs become MCP tools."><meta property="og:url" content="https://agenticintegrationhub.com/articles/api-centric-patterns"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="API-Centric Integration Patterns for AI Agents (2026)"><meta name="twitter:description" content="Eight API patterns for apps and AI agents, the API standards that matter in December 2026, an agent-readiness checklist, and how APIs become MCP tools."><meta property="article:author" content="https://agenticintegrationhub.com/author"><meta property="article:modified_time" content="2026-12-02"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://agenticintegrationhub.com/articles/api-centric-patterns#article", "headline": "API-Centric Integration Patterns for AI Agents (2026)", "description": "Eight API patterns for apps and AI agents, the API standards that matter in December 2026, an agent-readiness checklist, and how APIs become MCP tools.", "url": "https://agenticintegrationhub.com/articles/api-centric-patterns", "mainEntityOfPage": "https://agenticintegrationhub.com/articles/api-centric-patterns", "inLanguage": "en", "datePublished": "2026-10-01", "dateModified": "2026-12-02", "author": {"@type": "Person", "@id": "https://agenticintegrationhub.com/author#person", "name": "Rameshkumar Varanganti", "url": "https://agenticintegrationhub.com/author"}, "publisher": {"@type": "Person", "@id": "https://agenticintegrationhub.com/author#person", "name": "Rameshkumar Varanganti"}, "isPartOf": {"@id": "https://agenticintegrationhub.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://agenticintegrationhub.com/"}, {"@type": "ListItem", "position": 2, "name": "Knowledge", "item": "https://agenticintegrationhub.com/knowledge"}, {"@type": "ListItem", "position": 3, "name": "API-Centric Integration Patterns for AI Agents", "item": "https://agenticintegrationhub.com/articles/api-centric-patterns"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to rebuild my APIs for AI agents?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. Most APIs need better descriptions, bounded responses, structured errors, idempotent writes and per-agent identity. Put a task API in front where an agent would otherwise need several calls to do one job."}}, {"@type": "Question", "name": "Should every API operation become an MCP tool?", "acceptedAnswer": {"@type": "Answer", "text": "No. Expose a small set of task-shaped tools, starting with read-only ones. Large one-to-one conversions confuse models and widen the attack surface."}}, {"@type": "Question", "name": "Which OpenAPI version should I use?", "acceptedAnswer": {"@type": "Answer", "text": "OpenAPI 3.1 is the safe choice where your gateway and tooling have not caught up; use 3.2 (current patch 3.2.1) when they support it, especially for streaming responses or the QUERY method."}}, {"@type": "Question", "name": "Is the Idempotency-Key header a standard?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. It is an IETF working-group draft (revision 08, October 2026) and widely implemented. Using it now is low-risk; follow the draft's status codes so behaviour stays predictable."}}]}]}</script><title>API-Centric Integration Patterns for AI Agents (2026)</title><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Agentic Integration Hub" href="/feed.xml"><link rel="stylesheet" href="/assets/styles.css?v=20261123a"></head><body><header class="header"><div class="container nav"><a class="brand" href="/" aria-label="Home"><span class="brand-icon">AI</span><span>Agentic<br>Integration Hub</span></a><button class="navbutton" id="menuBtn" aria-controls="navLinks" aria-expanded="false">☰ Menu</button><nav class="navlinks" id="navLinks" aria-label="Main navigation"><a href="/" class="">Home</a><a href="/knowledge" class="">Knowledge</a><a href="/patterns" class="">Patterns</a><a href="/tools" class="">Tools</a><a href="/agents" class="">Agents</a><a href="/mcp-api" class="">MCP & APIs</a><a href="/orchestration" class="">Orchestration</a><a href="/research" class="">Research</a><a href="/about" class="">About</a></nav></div></header><main><section class="pagehero"><div class="container"><div class="eyebrow">APIs &amp; Integration</div><h1>API-Centric Integration Patterns for AI Agents</h1><p>How to design governed, task-shaped APIs that serve applications and AI agents alike: eight patterns, the API standards that matter in late 2026, an agent-readiness checklist, and how it all maps to MCP gateways and SAP Integration Suite.</p></div></section>
+<div class="container article">
+<p class="byline"><span class="pill">Status as of December 2026</span> By <a href="/author">Rameshkumar Varanganti</a> · Enterprise Integration Lead &amp; Architect · Updated <time datetime="2026-12-02">2 December 2026</time> · 13 min read</p>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#what">What API-centric integration means</a></li><li><a href="#agents">Why AI agents raise the bar</a></li><li><a href="#patterns">Eight patterns</a></li><li><a href="#standards">API standards status, December 2026</a></li><li><a href="#agent-ready">Making an API agent-ready</a></li><li><a href="#example">Worked example: an agent-ready return API</a></li><li><a href="#tools">From API to agent tool</a></li><li><a href="#sap">In SAP landscapes</a></li><li><a href="#checklist">Checklist</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+
+<p>API-centric integration treats an API contract as a managed, long-lived interface to a business capability. Consumers depend on the contract, not on the systems behind it, so the back end can change (a new ERP release, a re-platformed CRM, a different mapping) without breaking anyone. In 2026 the list of consumers has a new member: AI agents. Every MCP gateway, including SAP's, turns APIs into agent tools, so the quality of your APIs now sets a ceiling on the quality and safety of your agents.</p>
+
+<h2 id="what">What API-centric integration means</h2>
+<p>The core idea is a deliberate split between what consumers see and what happens behind it.</p>
+<table><thead><tr><th>Layer</th><th>What it exposes</th><th>Changes how often</th></tr></thead><tbody>
+<tr><td>System APIs</td><td>Clean access to one back-end system (orders in S/4HANA, employees in SuccessFactors), hiding its protocols and quirks</td><td>When the system changes</td></tr>
+<tr><td>Process (task) APIs</td><td>A business task that may span systems: "create a return", "check leave balance"</td><td>When the business process changes</td></tr>
+<tr><td>Experience APIs</td><td>A shape tailored to one consumer group: a mobile app, a partner, an agent</td><td>Often, cheaply</td></tr>
+</tbody></table>
+<p>Around these sit the things that make APIs <em>managed</em>: a gateway for authentication, quotas and threat protection; a catalog or developer portal; versioning and deprecation rules; and monitoring with a correlation ID that follows each call through the integration layer.</p>
+
+<h2 id="agents">Why AI agents raise the bar</h2>
+<p>Agents are not just another client. They differ from application developers in five ways that matter for API design:</p>
+<ul>
+<li><strong>They read the contract literally.</strong> An agent chooses operations and fills parameters from your descriptions and schemas. A vague description or a missing enum becomes a wrong call.</li>
+<li><strong>They retry.</strong> Agent loops retry on timeouts and errors, often without knowing whether the first attempt succeeded. Any write that is not idempotent will eventually be duplicated.</li>
+<li><strong>They act on error messages.</strong> A clear, structured error lets an agent correct itself; an HTML error page or a bare 500 makes it guess.</li>
+<li><strong>They call at machine speed.</strong> One agent can make in minutes the calls a person makes in a month, so rate limits and quotas must be per agent, not per application.</li>
+<li><strong>They act for someone.</strong> The API must know which user and which agent are behind a call, and enforce the user's permissions, not a shared technical user's.</li>
+</ul>
+<p>Most of what agents need is not new: it is the API discipline integration teams have preached for years, applied without exceptions.</p>
+
+<h2 id="patterns">Eight patterns</h2>
+<table><thead><tr><th>Pattern</th><th>Use it when</th><th>What it means for agents</th></tr></thead><tbody>
+<tr><td><strong>1. Contract-first API</strong></td><td>Always. Write the OpenAPI description first, review it, then build</td><td>The description is the agent's only documentation; it is also the source for generated MCP tools</td></tr>
+<tr><td><strong>2. Façade over the back end</strong> (system API)</td><td>A system's native interface (BAPI, IDoc, OData with internal fields) should not leak to consumers</td><td>Hides internal codes and lets you validate inputs before they reach the ERP</td></tr>
+<tr><td><strong>3. Composed task API</strong> (process API)</td><td>A business task needs several back-end calls</td><td>The right granularity for an agent tool: one tool per task, not one per endpoint</td></tr>
+<tr><td><strong>4. Safe query</strong></td><td>Reading data, including complex searches</td><td>Safe and retryable. Use GET, or the new HTTP QUERY method for searches too large for a URL</td></tr>
+<tr><td><strong>5. Idempotent command</strong></td><td>Any create, post or payment</td><td>An <code>Idempotency-Key</code> lets agents retry without creating duplicates</td></tr>
+<tr><td><strong>6. Preview, then commit</strong></td><td>Writes with business impact (payments, master data, bulk changes)</td><td>The agent first gets a validated preview; a human or policy approves; a second call commits exactly what was previewed</td></tr>
+<tr><td><strong>7. Asynchronous request-reply</strong></td><td>Work takes longer than a normal HTTP timeout</td><td>Return <code>202 Accepted</code> with a status resource; the agent polls or is notified instead of hanging</td></tr>
+<tr><td><strong>8. Event notification plus API</strong></td><td>Others need to know that something changed</td><td>Publish a small event (AsyncAPI-described); consumers call the API for details. Agents can react to events without polling</td></tr>
+</tbody></table>
+<p>Patterns 3, 5 and 6 matter most for agents. Composition decides whether a tool matches a real task; idempotency decides whether retries are safe; preview-then-commit is where human approval plugs in without custom code in every agent. For how these combine across agents, see the <a class="link" href="/patterns">pattern library</a>.</p>
+
+<h2 id="standards">API standards status, December 2026</h2>
+<p>Several of the building blocks changed in the last year. Check what your gateway and tooling support before you rely on any of them.</p>
+<table><thead><tr><th>Standard</th><th>Status (Dec 2026)</th><th>Why it matters here</th></tr></thead><tbody>
+<tr><td>OpenAPI Specification</td><td>3.2.0 released September 2025; patch 3.2.1 on 10 September 2026. 3.1 remains the safe default where tools lag</td><td>3.2 adds nested tags, streaming media types (such as server-sent events), the QUERY method and querystring parameters</td></tr>
+<tr><td>Arazzo</td><td>1.1.0 (May 2026)</td><td>Describes multi-step API workflows; 1.1 adds AsyncAPI steps. Useful for documenting the task an agent tool performs</td></tr>
+<tr><td>Overlay</td><td>1.0.0</td><td>Adds or rewrites descriptions on an OpenAPI document without editing the source, for example agent-oriented descriptions</td></tr>
+<tr><td>AsyncAPI</td><td>3.0</td><td>Contracts for events and message channels (pattern 8)</td></tr>
+<tr><td>HTTP QUERY method</td><td>RFC 10008, Proposed Standard, June 2026</td><td>A safe, idempotent request with a body: searches without abusing POST</td></tr>
+<tr><td>Problem Details (RFC 9457)</td><td>Proposed Standard, 2023</td><td>One machine-readable error format agents can act on</td></tr>
+<tr><td>Deprecation header (RFC 9745) and Sunset (RFC 8594)</td><td>RFC 9745 published March 2025</td><td>Signal retirement in every response, so agent operators see it in logs before the API disappears</td></tr>
+<tr><td>Idempotency-Key header</td><td>IETF draft, revision 08 published 22 October 2026 after the previous revision expired; not yet an RFC</td><td>Widely used already; follow the draft's error behaviour (400 missing, 409 in progress, 422 key reused with a different body)</td></tr>
+<tr><td>RateLimit header fields</td><td>IETF draft, not yet an RFC</td><td>Lets agents slow down before they hit 429</td></tr>
+</tbody></table>
+
+<h2 id="agent-ready">Making an API agent-ready</h2>
+<h3>Describe it for a reader that takes you literally</h3>
+<ul>
+<li>Give every operation a one-line summary and a description that says <em>when to use it and when not to</em>.</li>
+<li>Describe every parameter, with formats, patterns, enums and examples. Mark required fields honestly.</li>
+<li>Use the business vocabulary consistently: if it is "sales order" in one place, do not call it "order document" in another.</li>
+<li>Publish the description at a stable URL. If you cannot change the source, apply agent-oriented descriptions with an Overlay.</li>
+</ul>
+<h3>Bound what a single call can do</h3>
+<ul>
+<li>Paginate everything, with a sensible default and a hard maximum page size.</li>
+<li>Offer field selection or a summary view, so agents do not pull megabytes into their context.</li>
+<li>Separate read operations from write operations, and give them separate scopes.</li>
+<li>Never accept a user or employee ID as a free parameter for "whose data": derive it from the authenticated identity.</li>
+</ul>
+<h3>Make failure useful</h3>
+<ul>
+<li>Return RFC 9457 problem details with a stable <code>type</code>, a human-readable <code>detail</code>, and extension fields that say what to fix (which field, which allowed values).</li>
+<li>Use status codes precisely: 400 and 422 for fixable input, 403 for "not allowed, do not retry", 409 for conflicts, 429 with <code>Retry-After</code> for "slow down".</li>
+<li>Require an <code>Idempotency-Key</code> on every non-idempotent write, and store the response so a retry returns the original result.</li>
+</ul>
+<h3>Know who is calling</h3>
+<ul>
+<li>Give each agent its own client identity and credentials; apply quotas and rate limits per agent.</li>
+<li>Accept OAuth tokens issued for this API only (audience check), and exchange tokens at the gateway rather than passing user tokens through.</li>
+<li>Log user, agent, operation and correlation ID on every call.</li>
+</ul>
+<h3>Change it carefully</h3>
+<ul>
+<li>Treat description changes as contract changes: a reworded description can change which operation an agent picks.</li>
+<li>Version breaking changes, send <code>Deprecation</code> and <code>Sunset</code> headers, and re-test agent tools after every API release.</li>
+</ul>
+
+<h2 id="example">Worked example: an agent-ready return API</h2>
+<p>A customer-service agent needs to create a return for a delivered order. The task API composes the order lookup, eligibility check and return creation (pattern 3), offers a preview (pattern 6) and is idempotent (pattern 5).</p>
+<pre><code>paths:
+  /returns/preview:
+    post:
+      operationId: previewReturn
+      summary: Check whether items can be returned and show the refund. Changes nothing.
+      description: &gt;
+        Use before createReturn. Returns eligibility per item, refund amount
+        and a previewId valid for 15 minutes. Do not use for exchanges.
+  /returns:
+    post:
+      operationId: createReturn
+      summary: Create the return exactly as previewed.
+      description: &gt;
+        Requires a previewId from previewReturn and an Idempotency-Key header.
+        Refunds above the approval limit return 202 and wait for approval.
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string, maxLength: 64 }
+      responses:
+        "201": { description: Return created }
+        "202": { description: Waiting for human approval; poll the Location URL }
+        "409": { description: A request with this key is still being processed }
+        "422": { description: Key already used with a different request body }</code></pre>
+<p>An error the agent can act on:</p>
+<pre><code>HTTP/1.1 422 Unprocessable Content
+Content-Type: application/problem+json
+
+{
+  "type": "https://api.example.com/problems/item-not-returnable",
+  "title": "Item is not returnable",
+  "detail": "Item 20 was delivered 41 days ago; the return window is 30 days.",
+  "item": "20",
+  "returnWindowDays": 30
+}</code></pre>
+<p>Exposed through an MCP gateway, this becomes two tools, <code>preview_return</code> and <code>create_return</code>, with the approval limit enforced in the API, not in the agent's prompt.</p>
+
+<h2 id="tools">From API to agent tool</h2>
+<pre>AI agent
+   ↓  MCP (tool call, OAuth token for the MCP server)
+MCP gateway        tool curation · per-agent authorization · filtered discovery · audit
+   ↓  HTTPS (exchanged token, correlation ID)
+API gateway / API artifact   policies · quotas · threat protection
+   ↓
+Integration layer  composition · mapping · retries · events
+   ↓
+ERP · HR · CRM · finance</pre>
+<ul>
+<li><strong>Generate, then curate.</strong> Converting an OpenAPI document into MCP tools is a good start, not a finished design. Merge, rename and cut until each tool is one task with a clear description.</li>
+<li><strong>Keep business rules in the API.</strong> Limits, approvals and validation belong in the API or the integration layer, where they apply to every consumer, not in an agent prompt.</li>
+<li><strong>Discovery is not authorization.</strong> An agent that can see a tool must still be authorized for each call, with the user's permissions.</li>
+<li><strong>Govern in layers.</strong> The MCP gateway decides which agent may call which tool; the API gateway still enforces quotas and policies on every request. See <a class="link" href="/articles/mcp-gateway-basics">MCP gateway architecture</a>.</li>
+</ul>
+
+<h2 id="sap">In SAP landscapes</h2>
+<p>SAP Integration Suite now supports this pattern end to end. <strong>API artifacts</strong> combine API policies and integration steps in one artifact, on the SAP-managed Integration Cell or on Edge Integration Cell, so a task API no longer needs a separate proxy and iFlow. The <strong>MCP Gateway</strong> (generally available since mid-2026) creates MCP servers from those API artifacts and from existing API Management proxies, so your existing policies apply to agent traffic. SAP's guidance is that external agents should reach SAP through the MCP Gateway rather than calling APIs directly. Looking ahead, SAP has announced the <strong>Enterprise AI Gateway</strong>, planned for general availability in Q1 2027, to govern API, MCP, A2A and model traffic from one place.</p>
+<p>In practice: build task APIs as API artifacts, expose the read operations as MCP tools first, and add writes only with idempotency and an approval step. Details and status are in the <a class="link" href="/articles/sap-integration-suite-mcp-gateway">SAP Integration Suite MCP Gateway guide</a>.</p>
+
+<h2 id="checklist">Checklist</h2>
+<ul class="checklist">
+<li>Every API has a reviewed OpenAPI description (3.1 or 3.2) published at a stable URL.</li>
+<li>Agent-facing operations are task-shaped, with descriptions that say when and when not to use them.</li>
+<li>All lists are paginated with a hard maximum; large reads offer a summary view.</li>
+<li>Errors use RFC 9457 problem details with actionable fields.</li>
+<li>Every non-idempotent write requires an <code>Idempotency-Key</code>.</li>
+<li>High-impact writes use preview-then-commit, with approval enforced in the API.</li>
+<li>Long-running work returns 202 and a status resource.</li>
+<li>Each agent has its own identity, scopes, quotas and rate limits; user scope comes from the token, never from a parameter.</li>
+<li>Deprecation and Sunset headers are sent before breaking changes, and agent tools are re-tested after every API release.</li>
+<li>Calls are logged with user, agent, operation and correlation ID.</li>
+</ul>
+
+<h2 id="faq">Frequently asked questions</h2>
+<h3>Do I need to rebuild my APIs for AI agents?</h3>
+<p>Usually not. Most APIs need better descriptions, bounded responses, structured errors, idempotent writes and per-agent identity. Put a task API in front where an agent would otherwise need several calls to do one job.</p>
+<h3>Should every API operation become an MCP tool?</h3>
+<p>No. Expose a small set of task-shaped tools, starting with read-only ones. Large one-to-one conversions confuse models and widen the attack surface.</p>
+<h3>Which OpenAPI version should I use?</h3>
+<p>OpenAPI 3.1 is the safe choice where your gateway and tooling have not caught up; use 3.2 (current patch 3.2.1) when they support it, especially for streaming responses or the QUERY method.</p>
+<h3>Is the Idempotency-Key header a standard?</h3>
+<p>Not yet. It is an IETF working-group draft (revision 08, October 2026) and widely implemented. Using it now is low-risk; follow the draft's status codes so behaviour stays predictable.</p>
+
+<h2 id="sources">Sources and further reading</h2>
+<ul>
+<li><a href="https://spec.openapis.org/oas/v3.2.1.html" rel="noopener">OpenAPI Specification v3.2.1</a></li>
+<li><a href="https://www.openapis.org/blog/2025/09/23/announcing-openapi-v3-2/" rel="noopener">OpenAPI Initiative: Announcing OpenAPI v3.2</a></li>
+<li><a href="https://spec.openapis.org/arazzo/latest" rel="noopener">Arazzo Specification v1.1.0</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc10008.html" rel="noopener">RFC 10008: The HTTP QUERY Method</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9457.html" rel="noopener">RFC 9457: Problem Details for HTTP APIs</a></li>
+<li><a href="https://www.rfc-editor.org/info/rfc9745" rel="noopener">RFC 9745: The Deprecation HTTP Response Header Field</a></li>
+<li><a href="https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/" rel="noopener">IETF draft: The Idempotency-Key HTTP Header Field</a></li>
+<li><a href="https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/" rel="noopener">IETF draft: RateLimit header fields for HTTP</a></li>
+<li><a href="https://nordicapis.com/nordic-apis-summit-2026-is-a-wrap-key-takeaways-on-preparing-apis-for-agents/" rel="noopener">Nordic APIs Summit 2026: preparing APIs for agents</a></li>
+</ul>
+
+<h2>Related guides</h2>
+<ul><li><a class="link" href="/articles/mcp-gateway-basics">MCP gateway architecture</a></li><li><a class="link" href="/articles/sap-integration-suite-mcp-gateway">SAP Integration Suite MCP Gateway</a></li><li><a class="link" href="/articles/agent-identity-authorization">Agent identity and authorization</a></li><li><a class="link" href="/articles/integration-orchestration">Integration orchestration fundamentals</a></li><li><a class="link" href="/patterns">Agentic integration pattern library</a></li><li><a class="link" href="/tools#mcp-lint">MCP tool definition linter</a></li></ul>
+<div class="authorbox"><div class="avatar" aria-hidden="true">RV</div><div><strong><a href="/author">Rameshkumar Varanganti</a></strong><p>Enterprise Integration Lead and Architect with 20+ years in SAP integration (BTP Integration Suite, CPI, PI/PO, API Management, Event Mesh). Writes about agentic integration, MCP and AI governance.</p></div></div>
+<p><a class="link" href="/knowledge">← Back to knowledge library</a></p>
+</div>
+</main><footer class="footer"><div class="container"><div class="footgrid"><div><div class="brand"><span class="brand-icon">AI</span>Agentic Integration Hub</div><p>Independent enterprise AI and integration knowledge platform. Knowledge • Tools • Agents.</p><p>Contact: <a style="display:inline" href="mailto:contact@agenticintegrationhub.com">contact@agenticintegrationhub.com</a></p></div><div><h4>Explore</h4><a href="/articles/what-is-agentic-integration">What is agentic integration?</a><a href="/articles/enterprise-ai-agent-integration">Enterprise AI agent integration</a><a href="/knowledge">Knowledge</a><a href="/patterns">Pattern library</a><a href="/whats-new">What's new</a><a href="/tools">Developer tools</a><a href="/apps">Apps &amp; plugins</a><a href="/agents">Agents</a><a href="/mcp-api">MCP & APIs</a></div><div><h4>Information</h4><a href="/about">About the hub</a><a href="/author">Author</a><a href="/disclaimer">Disclaimer</a><a href="/contact">Contact</a><a href="/feed.xml">RSS feed</a></div></div><div class="legal">© 2026 Agentic Integration Hub. Independent personal technology website by <a style="display:inline;color:var(--accent)" href="/author">Rameshkumar (Ramesh) Varanganti</a>. Not affiliated with, sponsored by, or endorsed by SAP SE, OpenAI, Anthropic, Google, Microsoft, Salesforce, Oracle, or any other AI or technology provider. All product names, logos and trademarks remain the property of their respective owners. <a style="display:inline;color:var(--accent)" href="/disclaimer">Full disclaimer</a>.</div></div></footer><script defer src="/assets/site.js?v=20261101c"></script></body></html>
