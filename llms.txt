@@ -1,0 +1,41 @@
+# Agentic Integration Hub
+
+> Independent, vendor-neutral guides on agentic integration: connecting enterprise AI agents to ERP, HR and finance systems with MCP, A2A, MCP gateways, governed APIs and orchestration. Written by Rameshkumar (Ramesh) Varanganti, Enterprise Integration Lead and Architect with 20+ years of SAP integration experience. Reviewed against MCP 2026-07-28 and A2A v1.0.
+
+## Guides
+
+- [What is agentic integration?](https://agenticintegrationhub.com/articles/what-is-agentic-integration): Definition, how it differs from traditional integration, reference architecture, five patterns and how to start.
+- [Enterprise AI agent integration](https://agenticintegrationhub.com/articles/enterprise-ai-agent-integration): Connecting AI agents to ERP, HR, CRM and finance: patterns, system-by-system notes, readiness checklist and rollout.
+- [The agent protocol stack in 2026: MCP, A2A, AP2, UCP and ACP](https://agenticintegrationhub.com/articles/agent-protocol-stack-2026): Which protocol connects what, who governs it, and how MCP and A2A fit together in an enterprise landscape.
+- [What MCP 2026-07-28 changes for integration architects](https://agenticintegrationhub.com/articles/mcp-2026-07-28-stateless): Stateless core, Multi Round-Trip Requests, routing headers and a migration checklist for servers and gateways.
+- [SAP Integration Suite MCP Gateway](https://agenticintegrationhub.com/articles/sap-integration-suite-mcp-gateway): SAP APIs, iFlows and RFCs as governed agent tools: what is available, what is on the roadmap, and design rules.
+- [Agent-to-agent (A2A) integration](https://agenticintegrationhub.com/articles/a2a-enterprise-integration): Agent Cards, the task lifecycle, security schemes and a checklist for onboarding external agents.
+- [OWASP Agentic Top 10, mapped to integration controls](https://agenticintegrationhub.com/articles/owasp-agentic-top-10-integration-controls): ASI01 to ASI10 mapped to gateway, API management and iFlow controls, plus the EU AI Act timeline.
+- [Agent identity and authorization](https://agenticintegrationhub.com/articles/agent-identity-authorization): User, agent and service identities; OAuth 2.1 for MCP; token exchange; multi-hop delegation; NIST and IETF status.
+- [MCP gateway architecture](https://agenticintegrationhub.com/articles/mcp-gateway-basics): Reference architecture, per-tool authorization, OAuth and a worked example of exposing an existing API to agents.
+- [API-centric integration patterns](https://agenticintegrationhub.com/articles/api-centric-patterns): Build governed APIs that connect enterprise applications and agent-enabled workflows.
+- [Multi-agent orchestration for enterprise integration](https://agenticintegrationhub.com/articles/multi-agent-orchestration): Five orchestration patterns, reference architecture, worked invoice example, delegation governance and failure handling.
+- [Governance and security policies for enterprise AI agents](https://agenticintegrationhub.com/articles/policy-governed-agents): Policy types, enforcement points, example policy set, human approval, agent lifecycle and audit evidence.
+- [Integration orchestration fundamentals](https://agenticintegrationhub.com/articles/integration-orchestration): Correlation IDs, compensation and deterministic checkpoints for agentic workflows.
+
+## Hubs
+
+- [MCP and A2A](https://agenticintegrationhub.com/mcp-api): current specifications and gateway landscape
+- [Enterprise agents](https://agenticintegrationhub.com/agents): agent platforms and protocol support
+- [Agentic AI orchestration](https://agenticintegrationhub.com/orchestration): definition, comparison with process and AI agent orchestration, reference architecture, six orchestration patterns, controls, worked invoice example and FAQ. Agentic AI orchestration is the coordination of AI agents, deterministic workflows, enterprise systems and people so that a multi-step business goal is completed reliably, within policy and with a full audit trail.
+- [Agent Action Gate](https://agenticintegrationhub.com/agent-action-gate): free, open-source (Apache 2.0) safety gate for AI agent tool calls over MCP: policy, payload-bound approvals, duplicate-write protection, signed tamper-evident evidence, control tests and audit reports. Code: https://github.com/rameshvaranganti/agent-action-gate
+- [Pattern library](https://agenticintegrationhub.com/patterns): 14 agentic integration and multi-agent orchestration patterns with controls, failure modes and examples; machine-readable at https://agenticintegrationhub.com/patterns.json
+- [Orchestration pattern picker](https://agenticintegrationhub.com/orchestration-pattern-picker): nine-question tool recommending an orchestration pattern and controls
+- [Readiness assessment](https://agenticintegrationhub.com/agent-readiness-assessment): 21-question self-assessment of agentic integration readiness across seven areas
+- [MCP authorization checker](https://agenticintegrationhub.com/mcp-auth-checker): free, browser-only check of the OAuth setup in front of an MCP server: protected resource metadata (RFC 9728), authorization server metadata, PKCE S256, client registration, redirect URIs, issuer and token handling, plus server-side tests
+- [Agent Policy Simulator](https://agenticintegrationhub.com/agent-policy-simulator): interactive, browser-only simulator of AI agent governance policies (allow, deny, approval, trace, audit)
+- [Developer tools](https://agenticintegrationhub.com/tools): MCP tool linter, A2A Agent Card builder, payload utilities
+- [What's new](https://agenticintegrationhub.com/whats-new): dated changelog
+
+## About
+
+- [About the hub](https://agenticintegrationhub.com/about): mission, coverage, audience and editorial principles
+- [Author](https://agenticintegrationhub.com/author): Rameshkumar (Ramesh) Varanganti, IEEE Senior Member; LinkedIn https://www.linkedin.com/in/rvaranganti, ORCID https://orcid.org/0009-0008-1152-8026
+- [Research](https://agenticintegrationhub.com/research): research areas, open problems and standards tracker
+- [Apps and plugins](https://agenticintegrationhub.com/apps): assistant plugins with support, privacy and terms pages
+- [Disclaimer](https://agenticintegrationhub.com/disclaimer): independence statement
