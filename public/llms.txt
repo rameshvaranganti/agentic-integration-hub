@@ -35,7 +35,7 @@
 ## About
 
 - [About the hub](https://agenticintegrationhub.com/about): mission, coverage, audience and editorial principles
-- [Author](https://agenticintegrationhub.com/author): Rameshkumar (Ramesh) Varanganti, IEEE Senior Member; LinkedIn https://www.linkedin.com/in/rvaranganti, ORCID https://orcid.org/0009-0008-1152-8026
+- [Author](https://agenticintegrationhub.com/author): Rameshkumar (Ramesh) Varanganti, IEEE Senior Member; LinkedIn https://www.linkedin.com/in/rvaranganti, ORCID https://orcid.org/0009-0008-1152-8026, GitHub https://github.com/rameshvaranganti, X https://x.com/rvaranganti
 - [Research](https://agenticintegrationhub.com/research): research areas, open problems and standards tracker
 - [Apps and plugins](https://agenticintegrationhub.com/apps): assistant plugins with support, privacy and terms pages
 - [Disclaimer](https://agenticintegrationhub.com/disclaimer): independence statement
